@@ -1,0 +1,18 @@
+mvn archetype:generate  -DarchetypeGroupId=org.apache.streampipes\
+  -DarchetypeArtifactId=streampipes-archetype-extensions-jvm\
+  -DarchetypeVersion=0.99.0-SNAPSHOT\
+  -DgroupId=org.streampipes.processor\
+  -DclassNamePrefix=JsonFlattener\
+  -DartifactId=json-flattener\
+  -Dversion=0.99.0-SNAPSHOT
+
+mvn clean package -DskipTests
+
+docker compose up --build
+
+In the UI
+Configuration  →  Extensions
+
+curl -X DELETE "http://localhost:8030/api/v2/extensions/registrations/
+
+
